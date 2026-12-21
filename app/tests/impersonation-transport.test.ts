@@ -30,7 +30,7 @@ describe('generated SDK transport at the outbound wire boundary', () => {
     expect(headerValues(request, 'Impersonate-Group')).toEqual(groups);
     expect(headerValues(request, 'Impersonate-User')).toEqual([alice.email]);
     expect(headerValues(request, 'Authorization')).toEqual([`Bearer ${SERVICE_TOKEN}`]);
-    expect(headerValues(request, 'User-Agent')).toEqual(['kubernetes-client-javascript/2.0.0']);
+    expect(headerValues(request, 'User-Agent')).toEqual(['kubernetes-client-javascript/2.0.3']);
   });
 
   it('isolates overlapping users and snapshots options without mutating the shared client', async () => {

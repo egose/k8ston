@@ -2,8 +2,8 @@
 # Context: repository root (pnpm workspace). Produces ghcr.io/egose/k8ston:<tag>.
 # Run: docker build -t k8ston:sandbox -f Dockerfile .
 # Matches app/k8s/deployment.yaml: PORT 3000, USER 65532, readOnlyRootFilesystem.
-FROM node:22.22.0-alpine3.23 AS build
-RUN corepack enable && corepack prepare pnpm@11.24.0 --activate
+FROM node:26.15.1-alpine3.25 AS build
+RUN npm install -g pnpm@12.12.0
 WORKDIR /repo
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml ./
 COPY app/package.json app/package.json
@@ -13,7 +13,7 @@ RUN pnpm --filter app build
 # app/public may be absent from the build context; the runner-stage COPY below requires it.
 RUN mkdir -p app/public
 
-FROM node:22.22.0-alpine3.23 AS runner
+FROM node:26.15.1-alpine3.25 AS runner
 ENV NODE_ENV=production \
   PORT=3000 \
   HOSTNAME=0.0.0.0 \
